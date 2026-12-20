@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Tasarım Yaklaşımı B — Material 3</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Roboto,-apple-system,"Helvetica Neue",Arial,sans-serif;background:#fff;color:#1C1B1F;padding:36px;width:2000px}
+h1{font-size:30px;margin-bottom:6px} .sub{color:#555;font-size:17px;margin-bottom:26px;max-width:1700px;line-height:1.45}
+.row{display:flex;gap:36px;align-items:flex-start;flex-wrap:wrap}
+.wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+.cap{font-weight:700;font-size:17px}
+.phone{position:relative;width:360px;height:780px;border-radius:34px;border:10px solid #1C1B1F;background:#FEF7FF;overflow:hidden;display:flex;flex-direction:column}
+.phone.land{width:780px;height:360px;flex-direction:row}
+.sb{height:24px;background:#F3EDF7;font-size:11px;display:flex;align-items:center;padding:0 16px;color:#49454F;flex:none}
+.top{height:60px;display:flex;align-items:center;gap:14px;padding:0 16px;background:#F3EDF7;flex:none}
+.top .t{font-size:21px;flex:1}
+.ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:#49454F}
+.content{flex:1;overflow:hidden;padding:12px;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 3px #0002;display:flex;flex-direction:column;gap:8px}
+.card.filled{background:#E8DEF8;box-shadow:none}
+.card h3{font-size:15px;font-weight:600}
+.code{font-family:"SF Mono",Menlo,monospace;background:#1C1B1F;color:#FCB08C;border-radius:8px;padding:8px 10px;font-size:14px;display:flex;justify-content:space-between}
+.code i{color:#cbc;font-style:normal;font-size:12px}
+.muted{color:#625B71;font-size:12.5px}
+.li{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid #E7E0EC;font-size:13.5px}
+.li:last-child{border:0}
+.av{width:36px;height:36px;border-radius:12px;background:#EADDFF;display:grid;place-items:center;font-size:16px;flex:none}
+.li .grow{flex:1;min-width:0}
+.li small{color:#625B71;display:block;font-size:11.5px}
+.chip{border:1px solid #79747E;border-radius:8px;padding:4px 10px;font-size:12px;white-space:nowrap}
+.chip.on{background:#E8DEF8;border-color:#E8DEF8}
+.stat{display:flex;gap:10px}.stat>div{flex:1;background:#fff;border-radius:16px;padding:12px;box-shadow:0 1px 3px #0002}
+.stat b{font-size:26px;display:block}
+.nav{height:76px;background:#F3EDF7;display:flex;justify-content:space-around;align-items:center;flex:none}
+.nav div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:#49454F}
+.nav span{width:58px;height:30px;border-radius:15px;display:grid;place-items:center;font-size:18px}
+.nav .on span{background:#E8DEF8}.nav .on{color:#1C1B1F;font-weight:600}
+.rail{width:86px;background:#F3EDF7;display:flex;flex-direction:column;align-items:center;gap:18px;padding-top:16px;flex:none}
+.rail div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:#49454F}
+.rail span{width:52px;height:30px;border-radius:15px;display:grid;place-items:center;font-size:18px}
+.rail .on span{background:#E8DEF8}
+.rail .fab{width:52px;height:52px;border-radius:16px;margin-bottom:8px}
+.fab{position:absolute;right:16px;bottom:92px;height:56px;border-radius:16px;background:#FFD8E4;color:#31111D;display:flex;align-items:center;gap:10px;padding:0 18px;font-weight:600;font-size:14px;box-shadow:0 3px 8px #0003}
+.monster{width:56px;height:56px;border-radius:14px;background:#20232A;display:grid;place-items:center;font-size:28px;flex:none}
+.prog{height:6px;border-radius:3px;background:#E7E0EC;overflow:hidden}.prog i{display:block;height:100%;background:#6750A4}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#F7F2FA;border-radius:28px 28px 0 0;padding:10px 20px 24px;box-shadow:0 -4px 14px #0003}
+.handle{width:36px;height:4px;border-radius:2px;background:#79747E;margin:0 auto 14px}
+.scrim{position:absolute;inset:0;background:#0006}
+.drawer{position:absolute;left:0;top:0;bottom:0;width:280px;background:#F7F2FA;border-radius:0 18px 18px 0;padding:24px 12px;display:flex;flex-direction:column;gap:4px}
+.drawer h4{font-size:14px;color:#49454F;padding:8px 16px}
+.drawer div{padding:14px 16px;border-radius:28px;font-size:14px;display:flex;gap:12px}
+.drawer .on{background:#E8DEF8;font-weight:600}
+.sw{margin-left:auto;width:40px;height:22px;border-radius:11px;background:#6750A4;position:relative}.sw:after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+table{border-collapse:collapse;font-size:15px;margin-top:26px;width:100%}td,th{border:1px solid #bbb;padding:8px 10px;text-align:left;vertical-align:top}th{background:#F3EDF7}
+.n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#e4572e;color:#fff;font-size:12px;font-weight:700;position:absolute;z-index:9}
+</style></head><body>
+<h1>Tasarım Yaklaşımı B — “Material 3 / Yardımcı Araç” (alternatif)</h1>
+<p class="sub">Uygulanan tasarım (Yaklaşım A) web sitesinin <b>8-bit piksel</b> kimliğini birebir taşır. Yaklaşım B aynı işlevleri standart Android
+<b>Material Design 3</b> bileşenleriyle, daha sade bir “araç” hissiyle kurgular: Bottom Navigation (3 sekme), Floating Action Button, CardView,
+RecyclerView listesi, Bottom Sheet ve Navigation Drawer. Yatayda Bottom Navigation yerini <b>Navigation Rail</b>’e bırakır.
+Karşılaştırma ve seçim gerekçesi <code>design/README.md</code> içindedir.</p>
+
+<div class="row">
+ <!-- B1 Sunucu -->
+ <div class="wrap"><div class="phone">
+  <div class="sb">9:41</div>
+  <div class="top"><span class="ic">☰</span><span class="t">ZX.TR Sunucu</span><span class="ic">🌐</span></div>
+  <div class="content">
+   <div class="stat"><div><span class="muted">Sunulan dosya</span><b>100</b></div><div><span class="muted">Durum</span><b style="color:#1E7D32;font-size:20px;margin-top:6px">● Çevrimiçi</b></div></div>
+   <div class="card filled"><h3>Spectranet ile bağlan</h3>
+     <div class="code">%mount 0,"zx.tr" <i>⧉ kopyala</i></div><span class="muted">Sunucuyu 0 numaralı alana bağlar.</span>
+     <div class="code">%load"" <i>⧉ kopyala</i></div><span class="muted">boot.zx başlangıç programını yükler.</span></div>
+   <div class="card"><h3>Son 10 cihaz bağlantısı</h3>
+     <div class="li"><span class="av">🖥</span><div class="grow">20 Ara 2026<small>17:28:09</small></div></div>
+     <div class="li"><span class="av">🖥</span><div class="grow">20 Ara 2026<small>16:59:09</small></div></div>
+     <div class="li"><span class="av">🖥</span><div class="grow">20 Ara 2026<small>16:30:09</small></div></div></div>
+  </div>
+  <div class="nav"><div class="on"><span>🛰</span>Sunucu</div><div><span>🗄</span>Vault</div><div><span>👾</span>Oyun</div></div>
+ </div><div class="cap">B1 · Sunucu sekmesi (dikey)</div></div>
+
+ <!-- B2 Vault -->
+ <div class="wrap"><div class="phone">
+  <div class="sb">9:41</div>
+  <div class="top"><span class="ic">☰</span><span class="t">ZX Vault</span><span class="ic">⋮</span></div>
+  <div class="content">
+   <div class="card filled" style="flex-direction:row;align-items:center;gap:12px"><div class="monster">👾</div><div><b style="font-size:14px">Demo Kullanıcı</b><br><span class="muted">Dosyalar 60 gün sonra silinir</span></div></div>
+   <div style="display:flex;gap:8px"><span class="chip on">Tümü</span><span class="chip">.tap</span><span class="chip">.sna</span><span class="chip">.tpa</span></div>
+   <div class="card" style="gap:0">
+    <div class="li"><span class="av">💾</span><div class="grow">RetroDemo.tap<small>60 gün kaldı</small><div class="prog"><i style="width:100%"></i></div></div></div>
+    <div class="li"><span class="av">💾</span><div class="grow">agony-04Asmp48-128Kc.tap<small>59 gün kaldı</small><div class="prog"><i style="width:98%"></i></div></div></div>
+    <div class="li"><span class="av">💾</span><div class="grow">HILTSWALsolitaire.tap<small>54 gün kaldı</small><div class="prog"><i style="width:90%"></i></div></div></div>
+    <div class="li"><span class="av">💾</span><div class="grow">CursedCastle1.tap<small>49 gün kaldı</small><div class="prog"><i style="width:82%"></i></div></div></div>
+    <div class="li"><span class="av">💾</span><div class="grow">PixelHarbor.sna<small>44 gün kaldı</small><div class="prog"><i style="width:73%"></i></div></div></div>
+   </div>
+  </div>
+  <div class="fab">＋ Dosya yükle</div>
+  <div class="nav"><div><span>🛰</span>Sunucu</div><div class="on"><span>🗄</span>Vault</div><div><span>👾</span>Oyun</div></div>
+ </div><div class="cap">B2 · Vault sekmesi + FAB (dikey)</div></div>
+
+ <!-- B3 Bottom sheet -->
+ <div class="wrap"><div class="phone">
+  <div class="sb">9:41</div>
+  <div class="top"><span class="ic">☰</span><span class="t">ZX Vault</span><span class="ic">⋮</span></div>
+  <div class="content" style="opacity:.5"><div class="card filled" style="height:84px"></div><div class="card" style="height:300px"></div></div>
+  <div class="scrim"></div>
+  <div class="sheet"><div class="handle"></div>
+   <div style="display:flex;gap:14px;align-items:center;margin-bottom:12px"><div class="monster" style="width:64px;height:64px;font-size:34px">😋</div><div><b>Ham hum! Dosya mideye indi!</b><br><span class="muted">RetroDemo.tap · 2 KB</span></div></div>
+   <div class="prog" style="margin-bottom:14px"><i style="width:100%"></i></div>
+   <div class="li"><span class="av">📂</span><div class="grow">Başka dosya seç</div></div>
+   <div class="li"><span class="av">🔁</span><div class="grow">ZX’te aç: /zxvault</div></div>
+  </div>
+ </div><div class="cap">B3 · Yükleme sonucu (Bottom Sheet)</div></div>
+
+ <!-- B4 Drawer -->
+ <div class="wrap"><div class="phone">
+  <div class="sb">9:41</div>
+  <div class="top"><span class="ic">☰</span><span class="t">ZX.TR Sunucu</span></div>
+  <div class="content" style="opacity:.5"><div class="card" style="height:120px"></div><div class="card" style="height:260px"></div></div>
+  <div class="scrim"></div>
+  <div class="drawer"><h4>ZX.TR</h4>
+   <div class="on">🛰 Sunucu</div><div>🗄 ZX Vault</div><div>👾 Yaratık oyunu</div>
+   <h4 style="margin-top:12px">Ayarlar</h4>
+   <div>🌐 Dil: Türkçe</div><div>📳 Ekran sarsıntısını kapat <span class="sw"></span></div><div>↪ Çıkış yap</div></div>
+ </div><div class="cap">B4 · Navigation Drawer (ayarlar)</div></div>
+</div>
+
+<div class="row" style="margin-top:34px">
+ <div class="wrap"><div class="phone land">
+  <div class="rail"><span class="ic">☰</span><span class="fab" style="position:static;background:#FFD8E4;display:grid;place-items:center;font-size:22px;padding:0">＋</span>
+   <div><span>🛰</span>Sunucu</div><div class="on"><span>🗄</span>Vault</div><div><span>👾</span>Oyun</div></div>
+  <div style="flex:1;display:flex;flex-direction:column">
+   <div class="top" style="height:52px"><span class="t">ZX Vault</span><span class="ic">⋮</span></div>
+   <div class="content" style="flex-direction:row">
+    <div class="card filled" style="width:240px;align-items:center;justify-content:center;text-align:center"><div class="monster" style="width:72px;height:72px;font-size:38px">👾</div><b style="font-size:14px">Demo Kullanıcı</b><span class="muted">Yüklemek için ＋</span></div>
+    <div class="card" style="flex:1;gap:0">
+     <div class="li"><span class="av">💾</span><div class="grow">RetroDemo.tap<small>60 gün</small></div></div>
+     <div class="li"><span class="av">💾</span><div class="grow">agony-04Asmp48-128Kc.tap<small>59 gün</small></div></div>
+     <div class="li"><span class="av">💾</span><div class="grow">HILTSWALsolitaire.tap<small>54 gün</small></div></div>
+     <div class="li"><span class="av">💾</span><div class="grow">CursedCastle1.tap<small>49 gün</small></div></div></div>
+   </div></div>
+ </div><div class="cap">B2 · Vault (yatay, Navigation Rail)</div></div>
+
+ <div class="wrap"><div class="phone land">
+  <div class="rail"><span class="ic">☰</span><div class="on"><span>🛰</span>Sunucu</div><div><span>🗄</span>Vault</div><div><span>👾</span>Oyun</div></div>
+  <div style="flex:1;display:flex;flex-direction:column">
+   <div class="top" style="height:52px"><span class="t">ZX.TR Sunucu</span><span class="ic">🌐</span></div>
+   <div class="content" style="flex-direction:row">
+    <div class="card filled" style="flex:1"><h3>Spectranet ile bağlan</h3><div class="code">%mount 0,"zx.tr" <i>⧉</i></div><div class="code">%load"" <i>⧉</i></div><span class="muted">Sunulan dosya: <b>100</b> · ● Çevrimiçi</span></div>
+    <div class="card" style="flex:1;gap:0"><h3 style="margin-bottom:4px">Son 10 bağlantı</h3>
+     <div class="li"><span class="av">🖥</span><div class="grow">20 Ara 2026<small>17:28:09</small></div></div>
+     <div class="li"><span class="av">🖥</span><div class="grow">20 Ara 2026<small>16:59:09</small></div></div>
+     <div class="li"><span class="av">🖥</span><div class="grow">20 Ara 2026<small>16:30:09</small></div></div></div>
+   </div></div>
+ </div><div class="cap">B1 · Sunucu (yatay, Navigation Rail)</div></div>
+</div>
+
+<table>
+<tr><th style="width:22%">Ölçüt</th><th>Yaklaşım A — 8-bit Piksel (uygulandı)</th><th>Yaklaşım B — Material 3</th></tr>
+<tr><td>Görsel kimlik</td><td>Web sitesiyle birebir: CL8UDS paleti, ZX yazı tipi, piksel çerçeveler, sahne görseli</td><td>Android sistemiyle tutarlı, dinamik renk; marka kimliği zayıf</td></tr>
+<tr><td>Navigasyon</td><td>Üst çubuk + açılır menüler (Popup Menu), logo ile eve dönüş, geri tuşu</td><td>Bottom Navigation (dikey) / Navigation Rail (yatay) + Drawer</td></tr>
+<tr><td>Ana eylem</td><td>Canavar butonu (oyunlaştırılmış, 64 dp)</td><td>Extended FAB “＋ Dosya yükle”</td></tr>
+<tr><td>Geri bildirim</td><td>Konuşma balonu, ısırma animasyonu, ekran sarsıntısı, titreşim</td><td>Bottom Sheet, ilerleme çubuğu, Snackbar</td></tr>
+<tr><td>Oyunlaştırma</td><td>Her ekranda yaratık oyun alanı</td><td>Ayrı “Oyun” sekmesine taşınır</td></tr>
+<tr><td>Öğrenme kolaylığı</td><td>Orta — eğlenceli ama alışılmadık</td><td>Yüksek — standart Android kalıpları</td></tr>
+<tr><td><b>Karar</b></td><td colspan="2"><b>Yaklaşım A seçildi:</b> hedef kitle retro meraklılarıdır; piksel kimlik ürünün ayırt edici değeridir ve web sürümüyle tutarlılık sağlar. B’deki “komutu kopyala” düğmesi ve dosya kalan süresini gösteren ilerleme çubuğu, sonraki sürümde A’ya eklenecek iyileştirmeler olarak not edilmiştir.</td></tr>
+</table>
+</body></html>
