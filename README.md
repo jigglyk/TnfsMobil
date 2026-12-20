@@ -1,7 +1,7 @@
 # TnfsMobil — ZX.TR Mobil
 
 > **SAGE2002 Final Sınavı Teslimi**
-> **Okul Numarası:** `OKUL_NUMARASI`
+> **Okul Numarası:** 2030250020
 
 ZX.TR Mobil, ZX Spectrum retro bilgisayarlarını **Spectranet** ağ kartıyla ZX.TR sunucusuna bağlayan kullanıcılar
 için bir **Android 14+ (API 34)** uygulamasıdır. Telefondaki `.tap` / `.tpa` / `.sna` oyun dosyaları, “dosya yiyen
