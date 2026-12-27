@@ -24,3 +24,5 @@ canavar) korunmuştur.
 | 3 | [03-kullanici-senaryolari.md](03-kullanici-senaryolari.md) | User story'ler ve kabul kriterleri |
 | 4 | [04-gereksinim-analizi.md](04-gereksinim-analizi.md) | Veri ihtiyacı, işlevsel / işlevsel olmayan gereksinimler, cihaz özellikleri |
 | 5 | [05-kapsam-ve-mvp.md](05-kapsam-ve-mvp.md) | Proje kapsamı, MVP çekirdek özellikleri, sonraki sürümler |
+
+*Bütün ai çıktıları elle kontrol edilmiştir.*
